@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Harika Enterprises - Billing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Harika Enterprises</h1>
+    <p class="tagline">Grocery Billing System</p>
+    <nav>
+      <a href="index.html">Billing</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="customer-section">
+      <h2>Customer Details</h2>
+      <div class="form-row">
+        <label>Customer Name
+          <input type="text" id="customer-name" placeholder="Walk-in Customer" />
+        </label>
+        <label>Mobile
+          <input type="text" id="customer-phone" placeholder="Optional" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Invoice #
+          <input type="text" id="invoice-no" />
+        </label>
+        <label>Date
+          <input type="date" id="invoice-date" />
+        </label>
+      </div>
+    </section>
+
+    <section class="items-section">
+      <h2>Add Items to Bill</h2>
+      <div class="form-row">
+        <label>Select Item
+          <select id="item-select"></select>
+        </label>
+        <label>Quantity
+          <input type="number" id="qty" min="1" value="1" />
+        </label>
+        <button type="button" onclick="addToBill()">Add to Bill</button>
+      </div>
+    </section>
+
+    <section class="bill-section">
+      <h2>Bill Details</h2>
+      <div class="table-wrapper">
+        <table id="bill-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price (Rs.)</th>
+              <th>Total (Rs.)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+      <div class="total-row">
+        <span id="final-total">Grand Total: Rs. 0.00</span>
+      </div>
+      <button type="button" class="primary" onclick="generatePDF()">Download PDF Invoice</button>
+    </section>
+  </main>
+
+  <footer>
+    <small>&copy; <span id="year"></span> Harika Enterprises. All rights reserved.</small>
+  </footer>
+
+  <!-- jsPDF and autoTable from CDN for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
